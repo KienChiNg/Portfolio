@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nguyen Chi Kien — Unity Developer</title>
+  <meta name="description" content="Portfolio of Nguyen Chi Kien, Unity Developer in Hanoi building mobile puzzle & casual games, WebGL simulations and VR projects." />
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo">
+      <img src="assets/avatar-photo.webp" alt="" />
+      <span>Kien<b>.</b>dev</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+    </nav>
+    <button class="btn btn--dark btn--sm" data-open-contact>Let's talk</button>
+  </header>
+
+  <!-- ============ HERO (vortex) ============ -->
+  <section class="hero" id="top">
+    <svg class="vortex" id="vortex" viewBox="-800 -800 1600 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="orbits" id="orbits" aria-hidden="false"></div>
+
+    <button class="avatar" data-open-contact aria-label="Say hi — open contact card">
+      <img src="assets/avatar.svg" alt="Illustrated portrait of Kien" />
+      <span class="avatar__pill">say hi</span>
+    </button>
+
+    <div class="hero__caption">
+      <p class="hero__name">Nguyen Chi Kien</p>
+      <p class="hero__role">Unity Developer · Hanoi, Vietnam</p>
+    </div>
+    <a href="#about" class="hero__scroll" aria-label="Scroll to content">
+      <span></span>
+    </a>
+  </section>
+
+  <main>
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="wrap about__grid">
+        <div>
+          <p class="eyebrow">About me</p>
+          <h2 class="h2">I build puzzle games people <em>can't put down</em>.</h2>
+        </div>
+        <div class="about__text">
+          <p>Unity Developer with <strong>3+ years</strong> of experience building mobile puzzle and casual games, from prototype to official release. Strong in gameplay programming, data-driven level tooling (custom editor tools, automated level solver), UI/UX, and ads/analytics SDKs.</p>
+          <p>I've been the sole developer of several titles end-to-end, with additional work on PC, WebGL and VR projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section work" id="work">
+      <div class="wrap">
+        <p class="eyebrow eyebrow--light">Experience</p>
+        <h2 class="h2 h2--light">Where I've been building</h2>
+
+        <div class="timeline">
+          <article class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">04/2026 — Present</span>
+              <span class="job__badge">Current</span>
+            </div>
+            <h3>Titan Studio <small>Unity Developer</small></h3>
+            <p class="job__projects">Aqua Twist · Sorty Birds · Glow Diamond Color Sort · Yarn In: Color Jam · Wooden Screw</p>
+            <ul>
+              <li>Built core gameplay for multiple puzzle games with a data-driven approach — level data in ScriptableObject/JSON so designers iterate without code changes.</li>
+              <li>Architecture separating gameplay logic from presentation; Service Locator to keep the codebase modular.</li>
+              <li>Custom Unity Editor Tools that streamline level design; Object Pooling to cut GC during gameplay.</li>
+              <li><b>Aqua Twist:</b> automated level solver verifying every level is solvable; Daily feature, A/B test variants and a full UI reskin.</li>
+              <li><b>Wooden Screw:</b> migrated a live game from Unity 2022 to Unity 6 and upgraded AppLovin, Firebase &amp; Adjust.</li>
+            </ul>
+          </article>
+
+          <article class="job reveal">
+            <div class="job__meta">
+              <span class="job__date">05/2023 — 04/2026</span>
+            </div>
+            <h3>CDiT — Research Institute of Posts &amp; Telecommunications <small>Researcher · Unity Developer</small></h3>
+            <p class="job__projects">Virtual Electronics Labs · VR FPS Multiplayer · Stand With Sylvans · Arrow Away · Grill Puzzle · Wool Sort Puzzle</p>
+            <ul>
+              <li>Sole developer of <b>Grill Puzzle</b> and <b>Wool Sort Puzzle</b>, from prototype to release; hundreds of data-driven levels.</li>
+              <li>Internal tool letting marketing create ad creatives straight from gameplay (Arrow Away).</li>
+              <li>6 WebGL lab projects with 3D instruments, physics cables, real-time waveforms, MATLAB via DLL, MQTT &amp; Arduino Serial, SCORM packaging.</li>
+              <li>VR multiplayer for Meta Quest with Meta XR SDK + Photon (custom events, ownership transfer).</li>
+              <li>Core systems for <b>Stand With Sylvans</b> — card strategy × tower defense, Top 10 GameHub Vietnam 2025.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="wrap">
+        <p class="eyebrow">Selected projects</p>
+        <h2 class="h2">Games &amp; things I've shipped</h2>
+
+        <div class="cards" id="cards">
+          <!-- filled by js/main.js from PROJECTS -->
+        </div>
+        <nav class="pager" id="pager" aria-label="Project pages"></nav>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills">
+      <div class="wrap">
+        <p class="eyebrow">Toolbox</p>
+        <h2 class="h2">Skills &amp; technologies</h2>
+
+        <div class="skillgrid">
+          <div class="skillbox reveal"><h4>Languages</h4><div class="chips"><span>C#</span><span>OOP</span><span>SOLID</span><span>JavaScript</span></div></div>
+          <div class="skillbox reveal"><h4>Engine &amp; Platforms</h4><div class="chips"><span>Unity 2D/3D</span><span>URP</span><span>Android</span><span>PC</span><span>WebGL</span></div></div>
+          <div class="skillbox reveal"><h4>Architecture</h4><div class="chips"><span>MVP</span><span>Service Locator</span><span>ScriptableObject</span><span>JSON / CSV</span><span>State Machine</span><span>Observer</span><span>Object Pooling</span><span>Adapter</span><span>Composite</span></div></div>
+          <div class="skillbox reveal"><h4>Performance</h4><div class="chips"><span>Job System</span><span>Burst</span><span>UniTask</span><span>Culling</span><span>Memory Mgmt</span></div></div>
+          <div class="skillbox reveal"><h4>Gameplay &amp; Animation</h4><div class="chips"><span>Physics</span><span>Particle System</span><span>Timeline</span><span>Spine</span><span>NavMesh</span><span>Cinemachine</span><span>DOTween</span><span>LineRenderer</span></div></div>
+          <div class="skillbox reveal"><h4>XR &amp; Multiplayer</h4><div class="chips"><span>Meta XR SDK</span><span>Meta Quest</span><span>Photon</span></div></div>
+          <div class="skillbox reveal"><h4>Networking &amp; Hardware</h4><div class="chips"><span>REST API</span><span>MQTT</span><span>Arduino Serial</span></div></div>
+          <div class="skillbox reveal"><h4>SDKs</h4><div class="chips"><span>Firebase</span><span>AppLovin MAX</span><span>Adjust</span><span>AdMob</span></div></div>
+          <div class="skillbox reveal"><h4>DevOps &amp; E-learning</h4><div class="chips"><span>Git / GitHub</span><span>GitHub Actions</span><span>Editor Tools</span><span>SCORM</span><span>LMS</span></div></div>
+        </div>
+
+        <div class="extras">
+          <div class="extra reveal">
+            <span class="extra__icon">🏆</span>
+            <div><b>Top 10 — GameHub Vietnam Gameverse 2025</b><p>Stand With Sylvans · 05/2025</p></div>
+          </div>
+          <div class="extra reveal">
+            <span class="extra__icon">🎓</span>
+            <div><b>Posts and Telecommunications Institute of Technology (PTIT)</b><p>Information Technology · 2019 — 2024</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+      <div class="wrap cta__inner">
+        <h2>Got a game in mind?<br/>Let's make it <span>play</span>.</h2>
+        <div class="cta__actions">
+          <button class="btn btn--yellow" data-open-contact>Say hi →</button>
+          <a class="btn btn--ghost-light" href="assets/CV_NguyenChiKien_UnityDeveloper.pdf" download>Download CV</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year"></span> Nguyen Chi Kien</span>
+      <span>Made with HTML, CSS &amp; a lot of Unity energy.</span>
+    </div>
+  </footer>
+
+  <!-- ============ CONTACT CARD ============ -->
+  <div class="modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+    <div class="modal__backdrop" data-close-contact></div>
+    <div class="card">
+      <div class="card__top"></div>
+      <button class="card__close" data-close-contact aria-label="Close">✕</button>
+      <img class="card__avatar" src="assets/avatar-photo.webp" alt="" />
+      <div class="card__body">
+        <h2 id="contact-title">Hello, I'm Kien.</h2>
+        <p class="card__role">Unity Developer in Hanoi, Vietnam</p>
+        <p class="card__text">Got a game in mind? Tell me what you're building, your platform and your timeline. I usually reply within one working day.</p>
+
+        <div class="copyrow">
+          <span class="copyrow__icon">✉</span>
+          <span class="copyrow__value" id="email">kkienchi@gmail.com</span>
+          <button class="copyrow__btn" data-copy="kkienchi@gmail.com">Copy</button>
+        </div>
+        <div class="copyrow">
+          <span class="copyrow__icon">☎</span>
+          <span class="copyrow__value">+84 866 056 261</span>
+          <button class="copyrow__btn" data-copy="+84866056261">Copy</button>
+        </div>
+
+        <div class="card__actions">
+          <a class="btn btn--dark" href="mailto:kkienchi@gmail.com?subject=Hi%20Kien%20%E2%80%94%20project%20inquiry">Write me an email <span>→</span></a>
+          <a class="btn btn--outline" href="assets/CV_NguyenChiKien_UnityDeveloper.pdf" target="_blank" rel="noopener">View my CV</a>
+        </div>
+
+        <div class="card__links">
+          <a href="https://github.com/KienChiNg" target="_blank" rel="noopener">GitHub</a>
+          <a href="#projects" data-close-contact>Projects</a>
+          <a href="#work" data-close-contact>Experience</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
