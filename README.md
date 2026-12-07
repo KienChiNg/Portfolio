@@ -1,11 +1,16 @@
 # Kien.dev — Portfolio
 
-Static portfolio site (HTML/CSS/JS, no build step).
+Static portfolio site (HTML/CSS/JS, no build step), live at https://kienching.netlify.app
 
-- Open `index.html` directly, or serve the folder: `python -m http.server 5500` → http://localhost:5500
-- Projects/planets data: `PROJECTS` in `js/main.js`
+- Run locally: `python -m http.server 5500` → http://localhost:5500
+  (opening `index.html` straight from disk won't load the project data — it is fetched from `data/`)
+- Projects / planets: `data/projects.json` (order = order on the page, 3 per page)
+- CV link: `data/site.json` → `cv`; the PDF lives in `assets/`
 - Vortex text rings: `RINGS` in `js/main.js`
-- Avatar: `assets/avatar.svg` (replace with your own image, keep it square)
-- CV download: `assets/CV_NguyenChiKien_UnityDeveloper.pdf`
 
-Deploy: push to GitHub and enable GitHub Pages (root folder).
+## Admin (Decap CMS)
+Edit projects and upload a new CV at https://kienching.netlify.app/admin — log in with GitHub.
+Each "Publish" commits to this repo and Netlify redeploys (~1 min). Config: `admin/config.yml`.
+
+Local editing without GitHub login: run `npx decap-server` and the local server above,
+then open http://localhost:5500/admin/

@@ -1,0 +1,72 @@
+# Decap CMS — admin for kienching.netlify.app/admin
+# Every "Publish" commits to the GitHub repo; Netlify then redeploys the site (~1 min).
+backend:
+  name: github
+  repo: KienChiNg/Portfolio
+  branch: main
+  commit_messages:
+    update: "Admin: update {{slug}}"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: delete {{path}}"
+
+# For editing on your own machine: run `npx decap-server` in the project folder,
+# serve the site (python -m http.server 5500) and open http://localhost:5500/admin/
+local_backend: true
+
+site_url: https://kienching.netlify.app
+display_url: https://kienching.netlify.app
+locale: en
+
+# Default upload folder (project icons)
+media_folder: assets/icons
+public_folder: /assets/icons
+
+collections:
+  - name: content
+    label: Portfolio
+    editor:
+      preview: false
+    files:
+      - name: projects
+        label: Projects
+        file: data/projects.json
+        format: json
+        fields:
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{fields.name}} · {{fields.tag}}"
+            hint: "Kéo để đổi thứ tự. 3 project đầu hiện ở trang 1."
+            fields:
+              - { name: name, label: "Tên game / project", widget: string }
+              - { name: id, label: "ID (không dấu, không cách, vd: aqua)", widget: string, required: false,
+                  hint: "Để trống sẽ tự tạo từ tên." }
+              - { name: org, label: "Công ty / vai trò", widget: string, required: false }
+              - { name: tag, label: "Nhãn góc thẻ (Live, Solo, VR…)", widget: string, required: false }
+              - { name: img, label: "Icon (ảnh vuông)", widget: image, required: false,
+                  hint: "Ảnh vuông, khoảng 256×256. Bỏ trống thì dùng emoji bên dưới." }
+              - { name: icon, label: "Emoji dự phòng", widget: string, required: false, default: "🎮" }
+              - name: colors
+                label: "Màu quả cầu (3 màu)"
+                widget: list
+                required: false
+                max: 3
+                field: { name: color, label: Màu, widget: color }
+              - { name: angle, label: "Góc quỹ đạo (0–360)", widget: number, value_type: int,
+                  min: 0, max: 360, required: false }
+              - { name: desc, label: "Mô tả", widget: text }
+              - { name: chips, label: "Chip kỹ năng (cách nhau dấu phẩy)", widget: list, required: false }
+              - { name: link, label: "Link Google Play / trang game", widget: string, required: false }
+
+      - name: site
+        label: CV & cài đặt
+        file: data/site.json
+        format: json
+        fields:
+          - name: cv
+            label: "File CV (PDF)"
+            widget: file
+            media_folder: /assets
+            public_folder: /assets
+            hint: "Tải CV mới lên. Nút Download / View CV trên trang sẽ dùng file này."

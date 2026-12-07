@@ -6,86 +6,33 @@
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SVG_NS = "http://www.w3.org/2000/svg";
-const play = (id) => `https://play.google.com/store/apps/details?id=${id}`;
-const playSearch = (q) => `https://play.google.com/store/search?q=${encodeURIComponent(q)}&c=apps`;
 
-/* ---------- data (from CV) ---------- */
-const PROJECTS = [
-  {
-    id: "aqua", name: "Aqua Twist: Color Flow Puzzle", org: "Titan Studio", tag: "Live",
-    icon: "💧", img: "assets/icons/aqua.webp", colors: ["#3fa9f5", "#1b6fd1", "#8fd8ff"], angle: 160,
-    desc: "Built an automated level solver that verifies every level is solvable before it ships, plus the Daily feature, A/B test variants and a full UI reskin.",
-    chips: ["Level Solver", "A/B Testing", "Daily Mode", "UI Reskin"],
-    link: play("com.no1ornothing.water.sort.color.twist"),
-  },
-  {
-    id: "arrow", name: "Arrow Away – Escape Puzzle", org: "CDiT", tag: "Live",
-    icon: "🏹", img: "assets/icons/arrow.webp", colors: ["#ff5a6e", "#a8203a", "#ffb0ba"], angle: 70,
-    desc: "Built an internal tool that lets the marketing team create ad creatives directly from gameplay.",
-    chips: ["Marketing Tool", "Ad Creatives", "Gameplay"],
-    link: play("com.ig.arrow.away"),
-  },
-  {
-    id: "sorty", name: "Sorty Birds: Color Puzzle", org: "Titan Studio", tag: "Live",
-    icon: "🐦", img: "assets/icons/sorty.webp", colors: ["#2bb5a0", "#127466", "#7fe3cf"], angle: 100,
-    desc: "Core puzzle gameplay with data-driven levels designers can tweak without code, pooled objects and juicy feedback.",
-    chips: ["Data-driven Levels", "Object Pooling", "DOTween"],
-    link: play("lm.sorty.birds.color.puzzle"),
-  },
-  {
-    id: "wooden", name: "Wooden Screw: Nuts and Bolts", org: "Titan Studio", tag: "Live",
-    icon: "🔩", img: "assets/icons/wooden.webp", colors: ["#c27a3a", "#8a4b1d", "#e3a86b"], angle: 30,
-    desc: "Migrated a live game from Unity 2022 to Unity 6, resolving API changes, and upgraded AppLovin, Firebase and Adjust to keep monetization & analytics stable.",
-    chips: ["Unity 6 Migration", "AppLovin MAX", "Firebase", "Adjust"],
-    link: play("ttg.woodscrew.puzzle.wood.nuts.bolts"),
-  },
-  {
-    id: "yarn", name: "Yarn In: Color Jam", org: "Titan Studio", tag: "Live",
-    icon: "🧶", img: "assets/icons/yarn.webp", colors: ["#ff7eb6", "#d63c86", "#ffc2dc"], angle: 250,
-    desc: "Color-jam puzzle gameplay, editor tooling for level design and UI / VFX / audio polish to lift engagement.",
-    chips: ["Editor Tools", "UI / VFX", "ScriptableObject"],
-    link: play("lm.yarn.in.color.jam"),
-  },
-  {
-    id: "glow", name: "Glow Diamond Color Sort", org: "Titan Studio", tag: "Live",
-    icon: "💎", img: "assets/icons/glow.webp", colors: ["#ffd84d", "#e0a400", "#fff0a8"], angle: 300,
-    desc: "Sorting puzzle with a clean gameplay / presentation split via Service Locator, tuned for smooth mobile performance.",
-    chips: ["Service Locator", "Performance", "Mobile"],
-    link: play("lm.glow.diamond.color.sort"),
-  },
-  {
-    id: "grill", name: "Grill Puzzle: Food Sort", org: "CDiT · Sole developer", tag: "Solo",
-    icon: "🍢", img: "assets/icons/grill.webp", colors: ["#ff8a3d", "#b8431b", "#ffc08a"], angle: 210,
-    desc: "Owned the entire codebase from prototype to release: hundreds of data-driven levels, boosters, animation & audio feedback, ads / analytics SDKs.",
-    chips: ["Solo Dev", "Boosters", "AppLovin", "Firebase"],
-    link: play("grill.puzzle.food.sort"),
-  },
-  {
-    id: "wool", name: "Wool Sort Puzzle", org: "CDiT · Sole developer", tag: "Solo",
-    icon: "🐑", img: "assets/icons/wool.webp", colors: ["#8d6cff", "#4b2fbf", "#c3b1ff"], angle: 340,
-    desc: "Sole developer from prototype to release. Level data organised in ScriptableObject/JSON to add and balance levels without touching code.",
-    chips: ["Solo Dev", "JSON Levels", "Adjust"],
-    link: play("com.ig.thread.sort"),
-  },
-  {
-    id: "sylvans", name: "Stand With Sylvans", org: "PC · GameHub Vietnam 2025", tag: "Top 10",
-    icon: "🌿", colors: ["#3e9c5a", "#1d5fa8", "#9bdc7a"], angle: 190,
-    desc: "Card strategy × tower defense for PC. AI & combat with State Machines and NavMesh Agents; data-driven cards, characters, skills & upgrades.",
-    chips: ["State Machine", "NavMesh", "ScriptableObject", "PC"],
-  },
-  {
-    id: "vr", name: "VR FPS Multiplayer", org: "AVSTC Lab · Meta Quest", tag: "VR",
-    icon: "🥽", colors: ["#5a4bd6", "#241a6b", "#9d93ff"], angle: 15,
-    desc: "Meta XR SDK for tracking, controllers and interaction; real-time multiplayer with Photon — custom event codes, room members, state history and ownership transfer.",
-    chips: ["Meta XR SDK", "Photon", "Multiplayer"],
-  },
-  {
-    id: "labs", name: "Virtual Electronics Labs", org: "CDiT · 6 projects, 10+ labs", tag: "WebGL",
-    icon: "⚡", colors: ["#25c6e8", "#106f8f", "#a5ecff"], angle: 120,
-    desc: "Interactive 3D instruments and physics cables, real-time waveforms, MATLAB via DLL, MQTT & Arduino Serial, SCORM packaging with auto-grading for LMS.",
-    chips: ["WebGL", "SCORM", "MQTT", "Arduino", "MATLAB DLL"],
-  },
-];
+/* ---------- data ----------
+   Projects and site settings live in data/*.json so they can be edited from /admin (Decap CMS)
+   without touching code. Fields left empty in the CMS get sensible defaults here. */
+let PROJECTS = [];
+const DEFAULT_COLORS = ["#2d2be8", "#1f1db8", "#8f8dff"];
+const slug = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function normalizeProject(p, i) {
+  const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : DEFAULT_COLORS;
+  return {
+    ...p,
+    id: p.id || slug(p.name) || `project-${i}`,
+    icon: p.icon || "🎮",
+    colors: [0, 1, 2].map((k) => colors[k] || colors[0]),
+    angle: Number.isFinite(+p.angle) && p.angle !== "" ? +p.angle : (i * 67) % 360,
+    chips: Array.isArray(p.chips) ? p.chips : [],
+  };
+}
+
+async function loadData() {
+  const get = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const [proj, site] = await Promise.all([get("data/projects.json"), get("data/site.json")]);
+  PROJECTS = (proj.projects || []).map(normalizeProject);
+  if (site.cv) document.querySelectorAll("[data-cv]").forEach((a) => { a.href = site.cv; });
+}
 
 /* Text rings of the vortex, inner → outer. r / size are "design units" (scaled by k). */
 const RINGS = [
@@ -397,6 +344,8 @@ function initReveal() {
 
 /* ---------- boot ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
-renderCards();
-initReveal();
-initHero();
+loadData().then(() => {
+  renderCards();
+  initReveal();
+  initHero();
+});
