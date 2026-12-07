@@ -31,7 +31,8 @@ function normalizeProject(p, i) {
 async function loadFromSupabase() {
   const cfg = window.SITE_CONFIG || {};
   if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return null;
-  const headers = { apikey: cfg.SUPABASE_ANON_KEY, Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}` };
+  // apikey alone is enough for public reads and works with both legacy anon and new publishable keys.
+  const headers = { apikey: cfg.SUPABASE_ANON_KEY };
   const rest = (path) => fetch(`${cfg.SUPABASE_URL}/rest/v1/${path}`, { headers, cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   try {
