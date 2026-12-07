@@ -1,14 +1,309 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>Kien.dev — Admin</title>
   <link rel="icon" href="../assets/avatar.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --blue:#2d2be8; --cream:#fdf1e2; --cream-2:#f3e6d4; --navy:#16123a; --muted:#5d5873; --red:#d93a4a; --green:#1f9d61; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: "Outfit", system-ui, sans-serif; background: var(--cream); color: var(--navy); min-height: 100vh; }
+    h1, h2, h3 { font-family: "Fredoka", system-ui, sans-serif; }
+    a { color: var(--blue); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+    header h1 { font-size: 28px; }
+    header h1 b { color: var(--blue); }
+    .panel { background: #fff; border-radius: 22px; padding: 22px; margin-bottom: 18px; }
+    .panel h2 { font-size: 20px; margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
+    input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], textarea {
+      width: 100%; font: inherit; font-size: 15px; padding: 9px 12px; border: 2px solid var(--cream-2); border-radius: 12px; background: #fff; color: var(--navy);
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--blue); }
+    textarea { min-height: 90px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .row3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0 14px; }
+    button, .btn {
+      font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; border: 2px solid var(--navy); background: #fff; color: var(--navy);
+      padding: 8px 16px; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    button.danger { border-color: var(--red); color: var(--red); }
+    button:disabled { opacity: .5; cursor: default; }
+    .icon-btn { padding: 6px 10px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 500; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
+    .toast.show { opacity: 1; }
+    .toast.err { background: var(--red); }
+    .proj { border: 2px solid var(--cream-2); border-radius: 18px; margin-bottom: 12px; overflow: hidden; }
+    .proj > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
+    .proj > summary::-webkit-details-marker { display: none; }
+    .proj[open] > summary { background: var(--cream); }
+    .proj .thumb { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; background: var(--cream-2); display: grid; place-items: center; font-size: 20px; overflow: hidden; }
+    .proj .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .proj .title { flex: 1; min-width: 0; }
+    .proj .title b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .proj .title span { font-size: 13px; color: var(--muted); }
+    .proj .order { display: flex; gap: 4px; }
+    .proj .body { padding: 4px 16px 16px; }
+    .colors { display: flex; gap: 10px; }
+    .colors input { width: 52px; height: 36px; border: none; padding: 0; background: none; cursor: pointer; }
+    .imgrow { display: flex; align-items: center; gap: 12px; }
+    .imgrow .thumb { width: 64px; height: 64px; }
+    .actions { display: flex; gap: 10px; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; }
+    .login { max-width: 380px; margin: 12vh auto 0; }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) { .row, .row3 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <!-- Decap CMS: edits data/*.json and uploads files by committing to GitHub; Netlify redeploys. -->
-  <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+  <div class="wrap">
+    <header>
+      <h1>Kien<b>.</b>dev admin</h1>
+      <div>
+        <a class="btn" href="../" target="_blank">Xem trang ↗</a>
+        <button id="logout" class="hidden">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- not configured -->
+    <div id="noconfig" class="panel hidden">
+      <h2>Chưa kết nối Supabase</h2>
+      <p class="muted">Điền <code>SUPABASE_URL</code> và <code>SUPABASE_ANON_KEY</code> trong <code>js/config.js</code>, rồi chạy <code>supabase/setup.sql</code> trong SQL Editor của Supabase.</p>
+    </div>
+
+    <!-- login -->
+    <form id="login" class="panel login hidden">
+      <h2>Đăng nhập</h2>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required />
+      <label for="password">Mật khẩu</label>
+      <input id="password" type="password" autocomplete="current-password" required />
+      <div class="actions"><span></span><button class="primary" type="submit">Đăng nhập</button></div>
+    </form>
+
+    <!-- editor -->
+    <div id="app" class="hidden">
+      <section class="panel">
+        <h2>CV</h2>
+        <p class="muted">Đang dùng: <a id="cv-current" href="#" target="_blank">—</a></p>
+        <label for="cv-file">Tải CV mới (PDF) — thay ngay trên trang</label>
+        <input id="cv-file" type="file" accept="application/pdf" />
+      </section>
+
+      <section class="panel">
+        <div class="actions" style="margin: 0 0 14px">
+          <h2 style="margin:0">Projects <span class="muted" id="count"></span></h2>
+          <button class="primary" id="add">+ Thêm project</button>
+        </div>
+        <p class="muted" style="margin-bottom:14px">Dùng ↑ ↓ để đổi thứ tự. Trang hiện 3 project mỗi trang, theo thứ tự này.</p>
+        <div id="list"></div>
+      </section>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <template id="tpl">
+    <details class="proj">
+      <summary>
+        <span class="thumb" data-thumb></span>
+        <span class="title"><b data-title></b><span data-sub></span></span>
+        <span class="order">
+          <button type="button" class="icon-btn" data-up title="Lên">↑</button>
+          <button type="button" class="icon-btn" data-down title="Xuống">↓</button>
+        </span>
+      </summary>
+      <form class="body">
+        <div class="row3">
+          <div><label>Tên game / project</label><input type="text" name="name" required /></div>
+          <div><label>Nhãn (Live, Solo, VR…)</label><input type="text" name="tag" /></div>
+          <div><label>Emoji dự phòng</label><input type="text" name="icon" /></div>
+        </div>
+        <div class="row">
+          <div><label>Công ty / vai trò</label><input type="text" name="org" /></div>
+          <div><label>Link Google Play / trang game</label><input type="url" name="link" placeholder="https://…" /></div>
+        </div>
+        <label>Mô tả</label>
+        <textarea name="description"></textarea>
+        <label>Chip kỹ năng (cách nhau bằng dấu phẩy)</label>
+        <input type="text" name="chips" placeholder="Unity, C#, Firebase" />
+        <div class="row">
+          <div>
+            <label>Icon (ảnh vuông ~256px)</label>
+            <div class="imgrow"><span class="thumb" data-thumb2></span><input type="file" accept="image/*" name="imgfile" /></div>
+            <button type="button" class="icon-btn" data-clearimg style="margin-top:8px">Bỏ ảnh (dùng emoji)</button>
+          </div>
+          <div>
+            <label>Màu quả cầu</label>
+            <div class="colors"><input type="color" name="c1" /><input type="color" name="c2" /><input type="color" name="c3" /></div>
+            <label>Góc quỹ đạo (0–360, để trống = tự động)</label>
+            <input type="number" name="angle" min="0" max="360" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="danger" data-del>Xóa project</button>
+          <button type="submit" class="primary">Lưu</button>
+        </div>
+      </form>
+    </details>
+  </template>
+
+  <script src="../js/config.js"></script>
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const cfg = window.SITE_CONFIG || {};
+    const $ = (s) => document.querySelector(s);
+    const show = (el, on = true) => el.classList.toggle("hidden", !on);
+    const toast = (msg, err = false) => {
+      const t = $("#toast"); t.textContent = msg; t.classList.toggle("err", err); t.classList.add("show");
+      clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), err ? 5000 : 2200);
+    };
+    const DEFAULT_COLORS = ["#2d2be8", "#1f1db8", "#8f8dff"];
+    const slug = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // Relative paths like "assets/icons/x.webp" live at the site root, one level above /admin/.
+    const abs = (p) => (!p ? "" : /^https?:/.test(p) ? p : new URL(p.replace(/^\//, ""), new URL("../", location.href)).href);
+
+    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+      show($("#noconfig"));
+      throw new Error("Supabase not configured");
+    }
+    const sb = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+    const BUCKET = cfg.BUCKET || "portfolio";
+    let projects = [];
+
+    /* ---------- auth ---------- */
+    async function refreshAuth() {
+      const { data: { session } } = await sb.auth.getSession();
+      show($("#login"), !session); show($("#app"), !!session); show($("#logout"), !!session);
+      if (session) await loadAll();
+    }
+    $("#login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#password").value });
+      if (error) return toast("Đăng nhập thất bại: " + error.message, true);
+      refreshAuth();
+    });
+    $("#logout").addEventListener("click", async () => { await sb.auth.signOut(); refreshAuth(); });
+
+    /* ---------- storage ---------- */
+    async function upload(folder, file) {
+      const ext = (file.name.split(".").pop() || "bin").toLowerCase();
+      const base = slug(file.name.replace(/\.[^.]+$/, "")) || "file";
+      const path = `${folder}/${base}-${Date.now()}.${ext}`;
+      const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+      if (error) throw error;
+      return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    }
+
+    /* ---------- CV ---------- */
+    async function loadCv() {
+      const { data } = await sb.from("settings").select("value").eq("key", "cv").maybeSingle();
+      const a = $("#cv-current"); a.href = abs(data?.value); a.textContent = data?.value ? decodeURIComponent(data.value.split("/").pop()) : "—";
+    }
+    $("#cv-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      try {
+        toast("Đang tải CV…");
+        const url = await upload("cv", file);
+        const { error } = await sb.from("settings").upsert({ key: "cv", value: url });
+        if (error) throw error;
+        e.target.value = ""; await loadCv(); toast("Đã thay CV ✓");
+      } catch (err) { toast("Lỗi tải CV: " + err.message, true); }
+    });
+
+    /* ---------- projects ---------- */
+    async function loadAll() {
+      await loadCv();
+      const { data, error } = await sb.from("projects").select("*").order("sort").order("name");
+      if (error) return toast("Lỗi tải project: " + error.message, true);
+      projects = data; render();
+    }
+
+    function thumb(el, p) {
+      el.innerHTML = p.img ? `<img src="${abs(p.img)}" alt="">` : (p.icon || "🎮");
+    }
+
+    function render(openId) {
+      const list = $("#list"); list.innerHTML = "";
+      $("#count").textContent = `(${projects.length})`;
+      projects.forEach((p, i) => {
+        const node = $("#tpl").content.firstElementChild.cloneNode(true);
+        const f = node.querySelector("form");
+        if (p.id === openId) node.open = true;
+        thumb(node.querySelector("[data-thumb]"), p);
+        thumb(node.querySelector("[data-thumb2]"), p);
+        node.querySelector("[data-title]").textContent = p.name || "(chưa đặt tên)";
+        node.querySelector("[data-sub]").textContent = [p.tag, p.org].filter(Boolean).join(" · ");
+        f.name.value = p.name || ""; f.tag.value = p.tag || ""; f.icon.value = p.icon || "";
+        f.org.value = p.org || ""; f.link.value = p.link || ""; f.description.value = p.description || "";
+        f.chips.value = (p.chips || []).join(", "); f.angle.value = p.angle ?? "";
+        const c = p.colors?.length ? p.colors : DEFAULT_COLORS;
+        f.c1.value = c[0] || DEFAULT_COLORS[0]; f.c2.value = c[1] || c[0]; f.c3.value = c[2] || c[0];
+        let newImg; // undefined = unchanged, null = cleared, string = new URL
+
+        f.imgfile.addEventListener("change", async () => {
+          const file = f.imgfile.files[0]; if (!file) return;
+          try { toast("Đang tải ảnh…"); newImg = await upload("icons", file); thumb(node.querySelector("[data-thumb2]"), { img: newImg }); toast("Ảnh đã tải — bấm Lưu"); }
+          catch (err) { toast("Lỗi tải ảnh: " + err.message, true); }
+        });
+        node.querySelector("[data-clearimg]").addEventListener("click", () => {
+          newImg = null; thumb(node.querySelector("[data-thumb2]"), { icon: f.icon.value });
+        });
+
+        f.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const row = {
+            id: p.id, sort: p.sort, name: f.name.value.trim(), tag: f.tag.value.trim() || null,
+            icon: f.icon.value.trim() || "🎮", org: f.org.value.trim() || null, link: f.link.value.trim() || null,
+            description: f.description.value.trim(), chips: f.chips.value.split(",").map((s) => s.trim()).filter(Boolean),
+            colors: [f.c1.value, f.c2.value, f.c3.value], angle: f.angle.value === "" ? null : +f.angle.value,
+            img: newImg === undefined ? p.img : newImg, updated_at: new Date().toISOString(),
+          };
+          const { error } = await sb.from("projects").upsert(row);
+          if (error) return toast("Lỗi lưu: " + error.message, true);
+          Object.assign(p, row); render(p.id); toast("Đã lưu ✓ — trang đã cập nhật");
+        });
+
+        node.querySelector("[data-del]").addEventListener("click", async () => {
+          if (!confirm(`Xóa "${p.name}"? Không thể hoàn tác.`)) return;
+          const { error } = await sb.from("projects").delete().eq("id", p.id);
+          if (error) return toast("Lỗi xóa: " + error.message, true);
+          projects.splice(i, 1); render(); toast("Đã xóa");
+        });
+
+        const move = async (d) => {
+          const j = i + d; if (j < 0 || j >= projects.length) return;
+          [projects[i], projects[j]] = [projects[j], projects[i]];
+          projects.forEach((q, k) => { q.sort = (k + 1) * 10; });
+          const { error } = await sb.from("projects").upsert(projects.map(({ id, sort, name }) => ({ id, sort, name })));
+          if (error) { toast("Lỗi đổi thứ tự: " + error.message, true); return loadAll(); }
+          render(); toast("Đã đổi thứ tự ✓");
+        };
+        node.querySelector("[data-up]").addEventListener("click", (e) => { e.preventDefault(); move(-1); });
+        node.querySelector("[data-down]").addEventListener("click", (e) => { e.preventDefault(); move(1); });
+
+        list.appendChild(node);
+      });
+    }
+
+    $("#add").addEventListener("click", async () => {
+      const name = prompt("Tên project mới:"); if (!name) return;
+      let id = slug(name) || `project-${Date.now()}`;
+      if (projects.some((p) => p.id === id)) id += "-" + Date.now().toString(36);
+      const row = { id, name, sort: (projects.length + 1) * 10, description: "", chips: [], colors: DEFAULT_COLORS, icon: "🎮" };
+      const { error } = await sb.from("projects").insert(row);
+      if (error) return toast("Lỗi thêm: " + error.message, true);
+      projects.push(row); render(id); toast("Đã thêm — điền thông tin rồi bấm Lưu");
+    });
+
+    sb.auth.onAuthStateChange((_e, session) => { if (!session) refreshAuth(); });
+    refreshAuth();
+  </script>
 </body>
 </html>

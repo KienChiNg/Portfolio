@@ -8,11 +8,12 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /* ---------- data ----------
-   Projects and site settings live in data/*.json so they can be edited from /admin (Decap CMS)
-   without touching code. Fields left empty in the CMS get sensible defaults here. */
+   Projects and the CV link come from Supabase (edited live at /admin).
+   If Supabase is not configured or unreachable, fall back to data/*.json.
+   Fields left empty get sensible defaults in normalizeProject(). */
 let PROJECTS = [];
 const DEFAULT_COLORS = ["#2d2be8", "#1f1db8", "#8f8dff"];
-const slug = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+const slug = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "")
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function normalizeProject(p, i) {
@@ -22,16 +23,46 @@ function normalizeProject(p, i) {
     id: p.id || slug(p.name) || `project-${i}`,
     icon: p.icon || "🎮",
     colors: [0, 1, 2].map((k) => colors[k] || colors[0]),
-    angle: Number.isFinite(+p.angle) && p.angle !== "" ? +p.angle : (i * 67) % 360,
+    angle: p.angle != null && p.angle !== "" && Number.isFinite(+p.angle) ? +p.angle : (i * 67) % 360,
     chips: Array.isArray(p.chips) ? p.chips : [],
   };
 }
 
-async function loadData() {
+async function loadFromSupabase() {
+  const cfg = window.SITE_CONFIG || {};
+  if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return null;
+  const headers = { apikey: cfg.SUPABASE_ANON_KEY, Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}` };
+  const rest = (path) => fetch(`${cfg.SUPABASE_URL}/rest/v1/${path}`, { headers, cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  try {
+    const [rows, settings] = await Promise.all([
+      rest("projects?select=*&order=sort.asc,name.asc"),
+      rest("settings?select=key,value"),
+    ]);
+    const site = Object.fromEntries(settings.map((s) => [s.key, s.value]));
+    return { projects: rows.map((r) => ({ ...r, desc: r.description })), site };
+  } catch (err) {
+    console.warn("Supabase unavailable, using local data:", err);
+    return null;
+  }
+}
+
+async function loadLocal() {
   const get = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const [proj, site] = await Promise.all([get("data/projects.json"), get("data/site.json")]);
-  PROJECTS = (proj.projects || []).map(normalizeProject);
-  if (site.cv) document.querySelectorAll("[data-cv]").forEach((a) => { a.href = site.cv; });
+  return { projects: proj.projects || [], site };
+}
+
+async function loadData() {
+  const { projects, site } = (await loadFromSupabase()) || (await loadLocal());
+  PROJECTS = projects.map(normalizeProject);
+  if (site.cv) {
+    document.querySelectorAll("[data-cv]").forEach((a) => {
+      // Cross-origin files ignore the download attribute; Supabase Storage forces it via ?download.
+      const forceDl = a.hasAttribute("download") && /\/storage\/v1\/object\/public\//.test(site.cv);
+      a.href = forceDl ? `${site.cv}?download=` : site.cv;
+    });
+  }
 }
 
 /* Text rings of the vortex, inner → outer. r / size are "design units" (scaled by k). */

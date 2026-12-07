@@ -3,14 +3,19 @@
 Static portfolio site (HTML/CSS/JS, no build step), live at https://kienching.netlify.app
 
 - Run locally: `python -m http.server 5500` → http://localhost:5500
-  (opening `index.html` straight from disk won't load the project data — it is fetched from `data/`)
-- Projects / planets: `data/projects.json` (order = order on the page, 3 per page)
-- CV link: `data/site.json` → `cv`; the PDF lives in `assets/`
+  (opening `index.html` straight from disk won't load the project data — it is fetched)
 - Vortex text rings: `RINGS` in `js/main.js`
 
-## Admin (Decap CMS)
-Edit projects and upload a new CV at https://kienching.netlify.app/admin — log in with GitHub.
-Each "Publish" commits to this repo and Netlify redeploys (~1 min). Config: `admin/config.yml`.
+## Content (Supabase)
+Projects and the CV link are stored in Supabase and edited live at **/admin** — changes show
+on the site immediately, no redeploy.
 
-Local editing without GitHub login: run `npx decap-server` and the local server above,
-then open http://localhost:5500/admin/
+- Connection: `js/config.js` (Project URL + anon/publishable key only — never the service_role key)
+- Database, permissions, storage bucket and seed data: `supabase/setup.sql`
+- Fallback when Supabase is not configured or unreachable: `data/projects.json`, `data/site.json`
+
+### One-time setup
+1. Supabase → SQL Editor → run `supabase/setup.sql`.
+2. Authentication → Sign In / Providers → turn **off** "Allow new users to sign up".
+3. Authentication → Users → **Add user** (your email + password, auto-confirm).
+4. Fill `js/config.js`, deploy, then log in at `/admin`.
