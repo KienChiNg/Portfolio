@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,42 +65,42 @@
     <header>
       <h1>Kien<b>.</b>dev admin</h1>
       <div>
-        <a class="btn" href="../" target="_blank">Xem trang ↗</a>
-        <button id="logout" class="hidden">Đăng xuất</button>
+        <a class="btn" href="../" target="_blank">View site ↗</a>
+        <button id="logout" class="hidden">Log out</button>
       </div>
     </header>
 
     <!-- not configured -->
     <div id="noconfig" class="panel hidden">
-      <h2>Chưa kết nối Supabase</h2>
-      <p class="muted">Điền <code>SUPABASE_URL</code> và <code>SUPABASE_ANON_KEY</code> trong <code>js/config.js</code>, rồi chạy <code>supabase/setup.sql</code> trong SQL Editor của Supabase.</p>
+      <h2>Supabase is not connected</h2>
+      <p class="muted">Fill in <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>js/config.js</code>, then run <code>supabase/setup.sql</code> in the Supabase SQL Editor.</p>
     </div>
 
     <!-- login -->
     <form id="login" class="panel login hidden">
-      <h2>Đăng nhập</h2>
+      <h2>Log in</h2>
       <label for="email">Email</label>
       <input id="email" type="email" autocomplete="username" required />
-      <label for="password">Mật khẩu</label>
+      <label for="password">Password</label>
       <input id="password" type="password" autocomplete="current-password" required />
-      <div class="actions"><span></span><button class="primary" type="submit">Đăng nhập</button></div>
+      <div class="actions"><span></span><button class="primary" type="submit">Log in</button></div>
     </form>
 
     <!-- editor -->
     <div id="app" class="hidden">
       <section class="panel">
         <h2>CV</h2>
-        <p class="muted">Đang dùng: <a id="cv-current" href="#" target="_blank">—</a></p>
-        <label for="cv-file">Tải CV mới (PDF) — thay ngay trên trang</label>
+        <p class="muted">Current: <a id="cv-current" href="#" target="_blank">—</a></p>
+        <label for="cv-file">Upload a new CV (PDF) — replaces it on the site immediately</label>
         <input id="cv-file" type="file" accept="application/pdf" />
       </section>
 
       <section class="panel">
         <div class="actions" style="margin: 0 0 14px">
           <h2 style="margin:0">Projects <span class="muted" id="count"></span></h2>
-          <button class="primary" id="add">+ Thêm project</button>
+          <button class="primary" id="add">+ Add project</button>
         </div>
-        <p class="muted" style="margin-bottom:14px">Dùng ↑ ↓ để đổi thứ tự. Trang hiện 3 project mỗi trang, theo thứ tự này.</p>
+        <p class="muted" style="margin-bottom:14px">Use ↑ ↓ to reorder. The site shows 3 projects per page, in this order.</p>
         <div id="list"></div>
       </section>
     </div>
@@ -113,40 +113,40 @@
         <span class="thumb" data-thumb></span>
         <span class="title"><b data-title></b><span data-sub></span></span>
         <span class="order">
-          <button type="button" class="icon-btn" data-up title="Lên">↑</button>
-          <button type="button" class="icon-btn" data-down title="Xuống">↓</button>
+          <button type="button" class="icon-btn" data-up title="Move up">↑</button>
+          <button type="button" class="icon-btn" data-down title="Move down">↓</button>
         </span>
       </summary>
       <form class="body">
         <div class="row3">
-          <div><label>Tên game / project</label><input type="text" name="name" required /></div>
-          <div><label>Nhãn (Live, Solo, VR…)</label><input type="text" name="tag" /></div>
-          <div><label>Emoji dự phòng</label><input type="text" name="icon" /></div>
+          <div><label>Game / project name</label><input type="text" name="name" required /></div>
+          <div><label>Tag (Live, Solo, VR…)</label><input type="text" name="tag" /></div>
+          <div><label>Fallback emoji</label><input type="text" name="icon" /></div>
         </div>
         <div class="row">
-          <div><label>Công ty / vai trò</label><input type="text" name="org" /></div>
-          <div><label>Link Google Play / trang game</label><input type="url" name="link" placeholder="https://…" /></div>
+          <div><label>Company / role</label><input type="text" name="org" /></div>
+          <div><label>Google Play / game link</label><input type="url" name="link" placeholder="https://…" /></div>
         </div>
-        <label>Mô tả</label>
+        <label>Description</label>
         <textarea name="description"></textarea>
-        <label>Chip kỹ năng (cách nhau bằng dấu phẩy)</label>
+        <label>Skill chips (comma-separated)</label>
         <input type="text" name="chips" placeholder="Unity, C#, Firebase" />
         <div class="row">
           <div>
-            <label>Icon (ảnh vuông ~256px)</label>
+            <label>Icon (square image, ~256px)</label>
             <div class="imgrow"><span class="thumb" data-thumb2></span><input type="file" accept="image/*" name="imgfile" /></div>
-            <button type="button" class="icon-btn" data-clearimg style="margin-top:8px">Bỏ ảnh (dùng emoji)</button>
+            <button type="button" class="icon-btn" data-clearimg style="margin-top:8px">Remove image (use emoji)</button>
           </div>
           <div>
-            <label>Màu quả cầu</label>
+            <label>Orb colors</label>
             <div class="colors"><input type="color" name="c1" /><input type="color" name="c2" /><input type="color" name="c3" /></div>
-            <label>Góc quỹ đạo (0–360, để trống = tự động)</label>
+            <label>Orbit angle (0–360, empty = auto)</label>
             <input type="number" name="angle" min="0" max="360" />
           </div>
         </div>
         <div class="actions">
-          <button type="button" class="danger" data-del>Xóa project</button>
-          <button type="submit" class="primary">Lưu</button>
+          <button type="button" class="danger" data-del>Delete project</button>
+          <button type="submit" class="primary">Save</button>
         </div>
       </form>
     </details>
@@ -186,7 +186,7 @@
     $("#login").addEventListener("submit", async (e) => {
       e.preventDefault();
       const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#password").value });
-      if (error) return toast("Đăng nhập thất bại: " + error.message, true);
+      if (error) return toast("Login failed: " + error.message, true);
       refreshAuth();
     });
     $("#logout").addEventListener("click", async () => { await sb.auth.signOut(); refreshAuth(); });
@@ -209,19 +209,19 @@
     $("#cv-file").addEventListener("change", async (e) => {
       const file = e.target.files[0]; if (!file) return;
       try {
-        toast("Đang tải CV…");
+        toast("Uploading CV…");
         const url = await upload("cv", file);
         const { error } = await sb.from("settings").upsert({ key: "cv", value: url });
         if (error) throw error;
-        e.target.value = ""; await loadCv(); toast("Đã thay CV ✓");
-      } catch (err) { toast("Lỗi tải CV: " + err.message, true); }
+        e.target.value = ""; await loadCv(); toast("CV replaced ✓");
+      } catch (err) { toast("CV upload failed: " + err.message, true); }
     });
 
     /* ---------- projects ---------- */
     async function loadAll() {
       await loadCv();
       const { data, error } = await sb.from("projects").select("*").order("sort").order("name");
-      if (error) return toast("Lỗi tải project: " + error.message, true);
+      if (error) return toast("Could not load projects: " + error.message, true);
       projects = data; render();
     }
 
@@ -238,7 +238,7 @@
         if (p.id === openId) node.open = true;
         thumb(node.querySelector("[data-thumb]"), p);
         thumb(node.querySelector("[data-thumb2]"), p);
-        node.querySelector("[data-title]").textContent = p.name || "(chưa đặt tên)";
+        node.querySelector("[data-title]").textContent = p.name || "(untitled)";
         node.querySelector("[data-sub]").textContent = [p.tag, p.org].filter(Boolean).join(" · ");
         f.name.value = p.name || ""; f.tag.value = p.tag || ""; f.icon.value = p.icon || "";
         f.org.value = p.org || ""; f.link.value = p.link || ""; f.description.value = p.description || "";
@@ -249,8 +249,8 @@
 
         f.imgfile.addEventListener("change", async () => {
           const file = f.imgfile.files[0]; if (!file) return;
-          try { toast("Đang tải ảnh…"); newImg = await upload("icons", file); thumb(node.querySelector("[data-thumb2]"), { img: newImg }); toast("Ảnh đã tải — bấm Lưu"); }
-          catch (err) { toast("Lỗi tải ảnh: " + err.message, true); }
+          try { toast("Uploading image…"); newImg = await upload("icons", file); thumb(node.querySelector("[data-thumb2]"), { img: newImg }); toast("Image uploaded — click Save"); }
+          catch (err) { toast("Image upload failed: " + err.message, true); }
         });
         node.querySelector("[data-clearimg]").addEventListener("click", () => {
           newImg = null; thumb(node.querySelector("[data-thumb2]"), { icon: f.icon.value });
@@ -266,15 +266,15 @@
             img: newImg === undefined ? p.img : newImg, updated_at: new Date().toISOString(),
           };
           const { error } = await sb.from("projects").upsert(row);
-          if (error) return toast("Lỗi lưu: " + error.message, true);
-          Object.assign(p, row); render(p.id); toast("Đã lưu ✓ — trang đã cập nhật");
+          if (error) return toast("Save failed: " + error.message, true);
+          Object.assign(p, row); render(p.id); toast("Saved ✓ — the site is updated");
         });
 
         node.querySelector("[data-del]").addEventListener("click", async () => {
-          if (!confirm(`Xóa "${p.name}"? Không thể hoàn tác.`)) return;
+          if (!confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
           const { error } = await sb.from("projects").delete().eq("id", p.id);
-          if (error) return toast("Lỗi xóa: " + error.message, true);
-          projects.splice(i, 1); render(); toast("Đã xóa");
+          if (error) return toast("Delete failed: " + error.message, true);
+          projects.splice(i, 1); render(); toast("Deleted");
         });
 
         const move = async (d) => {
@@ -282,8 +282,8 @@
           [projects[i], projects[j]] = [projects[j], projects[i]];
           projects.forEach((q, k) => { q.sort = (k + 1) * 10; });
           const { error } = await sb.from("projects").upsert(projects.map(({ id, sort, name }) => ({ id, sort, name })));
-          if (error) { toast("Lỗi đổi thứ tự: " + error.message, true); return loadAll(); }
-          render(); toast("Đã đổi thứ tự ✓");
+          if (error) { toast("Reorder failed: " + error.message, true); return loadAll(); }
+          render(); toast("Order updated ✓");
         };
         node.querySelector("[data-up]").addEventListener("click", (e) => { e.preventDefault(); move(-1); });
         node.querySelector("[data-down]").addEventListener("click", (e) => { e.preventDefault(); move(1); });
@@ -293,13 +293,13 @@
     }
 
     $("#add").addEventListener("click", async () => {
-      const name = prompt("Tên project mới:"); if (!name) return;
+      const name = prompt("New project name:"); if (!name) return;
       let id = slug(name) || `project-${Date.now()}`;
       if (projects.some((p) => p.id === id)) id += "-" + Date.now().toString(36);
       const row = { id, name, sort: (projects.length + 1) * 10, description: "", chips: [], colors: DEFAULT_COLORS, icon: "🎮" };
       const { error } = await sb.from("projects").insert(row);
-      if (error) return toast("Lỗi thêm: " + error.message, true);
-      projects.push(row); render(id); toast("Đã thêm — điền thông tin rồi bấm Lưu");
+      if (error) return toast("Add failed: " + error.message, true);
+      projects.push(row); render(id); toast("Added — fill in the details and click Save");
     });
 
     sb.auth.onAuthStateChange((_e, session) => { if (!session) refreshAuth(); });
