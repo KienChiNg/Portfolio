@@ -23,6 +23,7 @@
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
+      <a href="#lab">Lab</a>
       <a href="#skills">Skills</a>
     </nav>
     <button class="btn btn--dark btn--sm" data-open-contact>Let's talk</button>
@@ -113,6 +114,27 @@
           <!-- filled by js/main.js from PROJECTS -->
         </div>
         <nav class="pager" id="pager" aria-label="Project pages"></nav>
+      </div>
+    </section>
+
+    <!-- ============ LAB ============ -->
+    <section class="section lab" id="lab">
+      <div class="wrap">
+        <p class="eyebrow">Lab</p>
+        <h2 class="h2">Real-time <em>experiments</em></h2>
+
+        <a class="labcard reveal" href="lab/alley/">
+          <div class="labcard__media">
+            <img src="assets/lab/alley.webp" alt="A wet Japanese residential alley at dusk, rendered in real time with Three.js" loading="lazy" width="1200" height="675" />
+            <span class="labcard__play">▶ Launch demo</span>
+          </div>
+          <div class="labcard__body">
+            <h3>After the Rain <span lang="ja">雨上がりの路地</span></h3>
+            <p>A walkable Japanese back alley at dusk, built from scratch in the browser. Wet asphalt with planar reflections and puddles, 3D cumulus clouds lit by the setting sun, power lines, streetlights and a car at the far end. Every texture is generated in code.</p>
+            <div class="chips"><span>Three.js</span><span>GLSL</span><span>Procedural textures</span><span>Planar reflection</span><span>IBL</span><span>Post FX</span></div>
+            <p class="labcard__hint">Click to walk · WASD / arrows · Shift to run · works on touch</p>
+          </div>
+        </a>
       </div>
     </section>
 

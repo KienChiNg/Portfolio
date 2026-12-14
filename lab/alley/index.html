@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>After the Rain — Kien.dev Lab</title>
+  <meta name="description" content="Real-time Three.js scene: a Japanese residential alley after the rain at dusk. Wet-asphalt reflections, HDR sky lighting, first-person walk." />
+  <link rel="icon" href="../../assets/avatar.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #07070c; overflow: hidden; font-family: "Outfit", system-ui, sans-serif; color: #f3ead9; }
+    #app canvas { display: block; }
+    .back { position: fixed; top: 16px; left: 16px; z-index: 5; color: #f3ead9; text-decoration: none; font-weight: 500; font-size: 14px;
+      background: rgba(10, 10, 20, 0.45); padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(6px); }
+    .back:hover { background: rgba(45, 43, 232, 0.7); }
+    #overlay { position: fixed; inset: 0; z-index: 4; display: flex; align-items: flex-end; justify-content: flex-start; padding: 0 0 6vh 6vw;
+      background: linear-gradient(to top, rgba(5, 5, 12, 0.75), rgba(5, 5, 12, 0) 55%); cursor: pointer; transition: opacity .4s; }
+    #overlay.hidden { opacity: 0; pointer-events: none; }
+    #overlay h1 { font-family: "Fredoka", system-ui, sans-serif; font-size: clamp(34px, 6vw, 72px); margin: 0 0 8px; line-height: 1; letter-spacing: .01em; }
+    #overlay h1 small { display: block; font-size: .32em; font-weight: 600; letter-spacing: .3em; opacity: .75; margin-bottom: 10px; }
+    #overlay p { margin: 6px 0; max-width: 560px; opacity: .85; line-height: 1.5; }
+    .cta { display: inline-block; margin-top: 16px; background: #2d2be8; color: #fff; font-family: "Fredoka", sans-serif; font-weight: 600;
+      padding: 12px 22px; border-radius: 999px; font-size: 16px; }
+    .keys { font-size: 13px; opacity: .7; margin-top: 12px; }
+    kbd { border: 1px solid rgba(255, 255, 255, .35); border-radius: 4px; padding: 1px 6px; font-family: inherit; }
+    #loading { position: fixed; inset: 0; z-index: 6; background: #07070c; display: grid; place-items: center; transition: opacity .6s; }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading .box { width: min(360px, 80vw); text-align: center; }
+    #loading .track { height: 4px; background: rgba(255, 255, 255, .12); border-radius: 4px; overflow: hidden; margin: 16px 0 10px; }
+    #bar { height: 100%; width: 0; background: linear-gradient(90deg, #ff9a4d, #c8679b, #5a5ad6); transition: width .3s; }
+    #status { font-size: 13px; opacity: .65; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <a class="back" href="../../#lab">← Kien.dev</a>
+
+  <div id="loading"><div class="box">
+    <div style="font-family:Fredoka,sans-serif;font-size:22px">After the Rain</div>
+    <div class="track"><div id="bar"></div></div>
+    <div id="status">Starting…</div>
+  </div></div>
+
+  <div id="overlay">
+    <div>
+      <h1><small>雨上がりの路地 · REAL-TIME THREE.JS</small>After the Rain</h1>
+      <p>A Japanese residential alley at dusk, just after the rain — golden hour turning blue, wet asphalt mirroring the sky, street lamps and the windows of people's homes.</p>
+      <span class="cta">Click to walk</span>
+      <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows to walk · <kbd>Shift</kbd> to run · mouse to look · <kbd>Esc</kbd> to release · touch: drag to look, hold to walk</div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
